@@ -1,13 +1,43 @@
 import streamlit as st
 import os
+import faiss
+import pickle
 from mistralai.client import Mistral
 from dotenv import load_dotenv
+import numpy as np
 
 #Configuration de la connexion à Mistral api
 load_dotenv()
 api_key = os.getenv("MISTRAL_API_KEY")
 client = Mistral(api_key=api_key)
 model = "mistral-large-latest"
+
+#Chargement de la mémoire
+#Charger l'index et les textes une seule fois
+@st.cache_resource #Eviter de recharger les fichiers à chaque clic
+def load_rag_assets():
+    index = faiss.read_index("mairie_index.faiss")
+    with open("chunks.pkl", "rb") as f:
+        chunks = pickle.load(f)
+    return index, chunks
+
+index, chunks = load_rag_assets()
+
+def find_context(question, k=3):
+    """
+        Trouve les k segments les plus proche de la question
+    """
+
+    #Embedding de la question
+    response = client.embeddings.create(model="mistral-embed", inputs=[question])
+    question_vec = np.array([response.data[0].embedding]).astype("float32")
+
+    #Recherche des k segments les plus proches
+    distances, indices = index.search(question_vec, k)
+    
+    #Récupérer les textes correspondants
+    extraits = [chunks[i] for i in indices[0]]
+    return "\n\n".join(extraits)
 
 #Initialisation de l'historique des conversations
 if "messages" not in st.session_state: #vérifier si la clé existe dans le dictionnaire perssistant
@@ -18,7 +48,7 @@ if "messages" not in st.session_state: #vérifier si la clé existe dans le dict
         },
         {
             "role": "assistant",
-            "content": "Bonjour je suis l'assistant virtuel de la marie. Comment puis-je vous aider aujourd'hui ?" #Message d'accueil
+            "content": "Bonjour je suis l'assistant virtuel de la mairie. Comment puis-je vous aider aujourd'hui ?" #Message d'accueil
         }
     ]
 
@@ -70,8 +100,18 @@ if prompt := st.chat_input("Comment puis-je vous aider ?"):
     with st.chat_message("user"):
         st.write(prompt)
 
+    #RAG
+    #Chercher les infos dans nos docs vectorisés
+    context = find_context(prompt)
+    #On crée un message système invisible pour l'utilisateur mais lu par l'IA
+    system_instruction = {
+        "role": "system",
+        "content": f"Tu es l'assistant de la mairie. Utilise ces infos pour répondre : {context}. Si l'info n'y est pas, dis-le poliment."
+    }
+
     #Préparation du prompt avec l'historique
-    prompt_messages = build_prompt_session(st.session_state.messages)
+    prompt_messages = build_prompt_session(st.session_state.messages, 11)
+    prompt_messages = [system_instruction] + prompt_messages 
 
     #Affichage d'un indicateur de chargement
     with st.chat_message("assistant"):
@@ -86,3 +126,4 @@ if prompt := st.chat_input("Comment puis-je vous aider ?"):
 
         #Ajout de la réponse à l'historique
         st.session_state.messages.append({"role": "assistant", "content": response})
+        print(context)
