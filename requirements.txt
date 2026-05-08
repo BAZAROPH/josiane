@@ -1,0 +1,14 @@
+streamlit #Pour l'interface web
+mistralai #Pour intéragir avec l'   API Mistral
+python-dotenv #Pour la gestion des variables d'environnement
+numpy #Pour les opérations numériques(embedddings)
+faiss-cpu #Pour la recherche de dimilarité vectorielle
+
+#Pour le chargement et les découpages documents
+langchain
+pypdf
+langchain-text-splitters
+
+
+PyYAML #Pour lire les fichiers de configuration
+SQLAlchemy #Pour l'interaction avec la base de données de feedback
