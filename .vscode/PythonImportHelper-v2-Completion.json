@@ -1,0 +1,260 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "PyPDFLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "Docx2txtLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "faiss",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "faiss",
+        "description": "faiss",
+        "detail": "faiss",
+        "documentation": {}
+    },
+    {
+        "label": "pickle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pickle",
+        "description": "pickle",
+        "detail": "pickle",
+        "documentation": {}
+    },
+    {
+        "label": "Mistral",
+        "importPath": "mistralai.client",
+        "description": "mistralai.client",
+        "isExtraImport": true,
+        "detail": "mistralai.client",
+        "documentation": {}
+    },
+    {
+        "label": "Mistral",
+        "importPath": "mistralai.client",
+        "description": "mistralai.client",
+        "isExtraImport": true,
+        "detail": "mistralai.client",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "classify_query_intent",
+        "importPath": "utils.query_classifier",
+        "description": "utils.query_classifier",
+        "isExtraImport": true,
+        "detail": "utils.query_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "RecursiveCharacterTextSplitter",
+        "importPath": "langchain_text_splitters",
+        "description": "langchain_text_splitters",
+        "isExtraImport": true,
+        "detail": "langchain_text_splitters",
+        "documentation": {}
+    },
+    {
+        "label": "load_documents",
+        "importPath": "utils.data_loader",
+        "description": "utils.data_loader",
+        "isExtraImport": true,
+        "detail": "utils.data_loader",
+        "documentation": {}
+    },
+    {
+        "label": "get_embeddings",
+        "importPath": "utils.vector_store",
+        "description": "utils.vector_store",
+        "isExtraImport": true,
+        "detail": "utils.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "create_and_save_local_index",
+        "importPath": "utils.vector_store",
+        "description": "utils.vector_store",
+        "isExtraImport": true,
+        "detail": "utils.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "load_documents",
+        "kind": 2,
+        "importPath": "utils.data_loader",
+        "description": "utils.data_loader",
+        "peekOfCode": "def load_documents(root_dir=\"./inputs\"):\n    \"\"\"\n        Parcourt le dossier inputs par défaut et transforme chque fichier en liste de Documents\n    \"\"\"\n    all_docs = []\n    #os.walk permet de fouiller les sous dossiers\n    for subdir, dirs, files in os.walk(root_dir):\n        for file in files:\n            file_path = os.path.join(subdir, file)\n            #Cas 1: Le PDF",
+        "detail": "utils.data_loader",
+        "documentation": {}
+    },
+    {
+        "label": "classify_query_intent",
+        "kind": 2,
+        "importPath": "utils.query_classifier",
+        "description": "utils.query_classifier",
+        "peekOfCode": "def classify_query_intent(prompt, client, model):\n    \"\"\"\n        Fonction qui retourne rag si besoin il y a de faire appel au système RAG sinon retourne chat si le besoin ne se présente pas\n    \"\"\"\n    try:\n        query = {\n            \"role\": \"system\",\n            \"content\": (\n                \"Tu es un expert en classification d'intention. \"\n                \"Réponds UNIQUEMENT avec le mot 'rag' ou le mot 'chat'.\\n\"",
+        "detail": "utils.query_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "get_embeddings",
+        "kind": 2,
+        "importPath": "utils.vector_store",
+        "description": "utils.vector_store",
+        "peekOfCode": "def get_embeddings(texts, client, model=\"mistral-embed\"):\n    \"\"\"\n        Transforme une liste de textes en vecteurs via l'API de Mistral.\n    \"\"\"\n    #client = Mistral(api_key=os.getenv(\"MISTRAL_API_KEY\"))\n    response = client.embeddings.create(model=model, inputs=texts)\n    #FAISS a besoin de tableaux NumPy en format float32 pour être ultra rapide\n    return np.array([d.embedding for d in response.data]).astype(\"float32\")\ndef create_and_save_local_index(texts, embeddings, index_path=\"mairie_index.faiss\", chunks_path=\"chunks.pkl\"):\n    \"\"\"",
+        "detail": "utils.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "create_and_save_local_index",
+        "kind": 2,
+        "importPath": "utils.vector_store",
+        "description": "utils.vector_store",
+        "peekOfCode": "def create_and_save_local_index(texts, embeddings, index_path=\"mairie_index.faiss\", chunks_path=\"chunks.pkl\"):\n    \"\"\"\n        Stocke les vecteurs dans FAISS et les textes dans un fichier Pickle.\n    \"\"\"\n    dimension = embeddings.shape[1] #La taille du vecteur (1024 pour mistral)\n    #IndexFlatL2 est l'index le plus précis: il calcule la distance euclidienne entree la question et tous les documents\n    index = faiss.IndexFlatL2(dimension)\n    index.add(embeddings)\n    #On sauvegarde l'index(les chiffres)\n    faiss.write_index(index, index_path)",
+        "detail": "utils.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "load_rag_assets",
+        "kind": 2,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "def load_rag_assets():\n    index = faiss.read_index(\"mairie_index.faiss\")\n    with open(\"chunks.pkl\", \"rb\") as f:\n        chunks = pickle.load(f)\n    return index, chunks\nindex, chunks = load_rag_assets()\ndef find_context(question, k=3):\n    \"\"\"\n        Trouve les k segments les plus proche de la question\n    \"\"\"",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "find_context",
+        "kind": 2,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "def find_context(question, k=3):\n    \"\"\"\n        Trouve les k segments les plus proche de la question\n    \"\"\"\n    #Embedding de la question\n    response = client.embeddings.create(model=\"mistral-embed\", inputs=[question])\n    question_vec = np.array([response.data[0].embedding]).astype(\"float32\")\n    #Recherche des k segments les plus proches\n    distances, indices = index.search(question_vec, k)\n    #Récupérer les textes correspondants",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "build_prompt_session",
+        "kind": 2,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "def build_prompt_session(messages, max_messages=10):\n    \"\"\"\n        Fonction permettant la gestion de l'historique de la conversation entre l'utilisateur de l'assitant\n        afin de suivre le court de la conversation et garder le context.\n        @params\n        messages: listes des messages de l'échange entre l'user et l'assistant\n        max_messages: nombre maximal de messages à garder comme historique pour pas dépasser les contraintes de tokens\n    \"\"\"\n    #Récupérer les 10 derniers messages s'il y en a plus de 10, 10 par défaut\n    recent_messages = messages[-max_messages:] if len(messages) > max_messages else messages",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "generate_response",
+        "kind": 2,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "def generate_response(prompt_messages):\n    try:\n        response = client.chat.complete(model=model, messages=prompt_messages)\n        return response.choices[0].message.content\n    except Exception as e:\n        st.error(f\"Erreur lors de la génération de la réponse: {e}\")\n        return \"Je suis désolé, j'ai rencontré un problème, Veuillez réessayer.\"\n#-----------------------------------------------------------------------------------------\n#Contruction de l'interface utilisateur\nst.title(\"Josiane, Assitant virtuel de la Mairie\")",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "api_key",
+        "kind": 5,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "api_key = os.getenv(\"MISTRAL_API_KEY\")\nclient = Mistral(api_key=api_key)\nmodel = \"mistral-large-latest\"\n#Chargement de la mémoire\n#Charger l'index et les textes une seule fois\n@st.cache_resource #Eviter de recharger les fichiers à chaque clic\ndef load_rag_assets():\n    index = faiss.read_index(\"mairie_index.faiss\")\n    with open(\"chunks.pkl\", \"rb\") as f:\n        chunks = pickle.load(f)",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "client",
+        "kind": 5,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "client = Mistral(api_key=api_key)\nmodel = \"mistral-large-latest\"\n#Chargement de la mémoire\n#Charger l'index et les textes une seule fois\n@st.cache_resource #Eviter de recharger les fichiers à chaque clic\ndef load_rag_assets():\n    index = faiss.read_index(\"mairie_index.faiss\")\n    with open(\"chunks.pkl\", \"rb\") as f:\n        chunks = pickle.load(f)\n    return index, chunks",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "model",
+        "kind": 5,
+        "importPath": "MistralChat",
+        "description": "MistralChat",
+        "peekOfCode": "model = \"mistral-large-latest\"\n#Chargement de la mémoire\n#Charger l'index et les textes une seule fois\n@st.cache_resource #Eviter de recharger les fichiers à chaque clic\ndef load_rag_assets():\n    index = faiss.read_index(\"mairie_index.faiss\")\n    with open(\"chunks.pkl\", \"rb\") as f:\n        chunks = pickle.load(f)\n    return index, chunks\nindex, chunks = load_rag_assets()",
+        "detail": "MistralChat",
+        "documentation": {}
+    },
+    {
+        "label": "run_indexing",
+        "kind": 2,
+        "importPath": "index",
+        "description": "index",
+        "peekOfCode": "def run_indexing():\n    client = Mistral(api_key=os.getenv(\"MISTRAL_API_KEY\"))\n    print(\"Lecture des fichiers de la mairie...\")\n    raw_documents = load_documents(\"./inputs\")\n    #Chunking\n    print(\"Découpages des textes en segments...\")\n    text_splitter = RecursiveCharacterTextSplitter(\n        chunk_size=1000,\n        chunk_overlap=200,\n        separators=[\"\\n\\n\", \"\\n\", \".\", \" \", \"\"]",
+        "detail": "index",
+        "documentation": {}
+    }
+]

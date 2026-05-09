@@ -4,6 +4,7 @@ import faiss
 import pickle
 from mistralai.client import Mistral
 from dotenv import load_dotenv
+from utils.query_classifier import classify_query_intent
 import numpy as np
 
 #Configuration de la connexion à Mistral api
@@ -42,10 +43,6 @@ def find_context(question, k=3):
 #Initialisation de l'historique des conversations
 if "messages" not in st.session_state: #vérifier si la clé existe dans le dictionnaire perssistant
     st.session_state.messages = [
-        {
-            "role": "system",
-            "content": "Tu t'appelles Josiane, tu es un l'assistant virtuel de la mairie de Trifoullis sur Loire" #Message d'accueil
-        },
         {
             "role": "assistant",
             "content": "Bonjour je suis l'assistant virtuel de la mairie. Comment puis-je vous aider aujourd'hui ?" #Message d'accueil
@@ -100,18 +97,28 @@ if prompt := st.chat_input("Comment puis-je vous aider ?"):
     with st.chat_message("user"):
         st.write(prompt)
 
-    #RAG
-    #Chercher les infos dans nos docs vectorisés
-    context = find_context(prompt)
-    #On crée un message système invisible pour l'utilisateur mais lu par l'IA
-    system_instruction = {
-        "role": "system",
-        "content": f"Tu es l'assistant de la mairie. Utilise ces infos pour répondre : {context}. Si l'info n'y est pas, dis-le poliment."
-    }
-
-    #Préparation du prompt avec l'historique
+    #Enregistrer le prompt dans l'historique
     prompt_messages = build_prompt_session(st.session_state.messages, 11)
-    prompt_messages = [system_instruction] + prompt_messages 
+
+    #Donner une indentité
+    prompt_messages.append({
+        "role": "system",
+        "content": "Tu t'appelles Josiane, tu es un l'assistant virtuel de la mairie de Trifoullis sur Loire" #Message d'accueil
+    })
+
+    #Voir si on besoin d'utiliser notre index
+    intent = classify_query_intent(prompt, client=client, model=model)
+    if intent == "rag":
+        #Chercher les infos dans nos docs vectorisés
+        context = find_context(prompt)
+        
+        #On crée un message système invisible pour l'utilisateur mais lu par l'IA
+        system_instruction = {
+            "role": "system",
+            "content": f"Utilise ces infos pour répondre : {context}. Si l'info n'y est pas, dis-le poliment."
+        }
+        #Préparation du prompt avec l'historique
+        prompt_messages = [system_instruction] + prompt_messages 
 
     #Affichage d'un indicateur de chargement
     with st.chat_message("assistant"):
@@ -126,4 +133,3 @@ if prompt := st.chat_input("Comment puis-je vous aider ?"):
 
         #Ajout de la réponse à l'historique
         st.session_state.messages.append({"role": "assistant", "content": response})
-        print(context)
